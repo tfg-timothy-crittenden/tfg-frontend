@@ -11,7 +11,7 @@ export function useToeflSpeakingRouter(): ToeflSpeakingRouterPort {
 
 	return {
 		goToEditMaterial: (materialId: number) => {
-			navigate(buildRoute.editSpeakingMaterial(materialId), {
+			void navigate(buildRoute.editSpeakingMaterial(materialId), {
 				replace: true,
 			});
 		},
