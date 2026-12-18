@@ -10,10 +10,10 @@ export function useDeleteSpeakingSection() {
 	return useMutation({
 		mutationFn: (materialId: number) => deleteSpeakingSection(materialId),
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: allSpeakingSectionsQueryKey(),
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: draftSpeakingSectionsQueryKey(),
 			});
 		},

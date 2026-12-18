@@ -10,12 +10,12 @@ export function useSaveSpeakingSectionDraft() {
 	return useMutation({
 		mutationFn: (formData: FormData) => saveSpeakingSectionDraft(formData),
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: draftSpeakingSectionsQueryKey(),
 			});
 			// Invalidate all summaries too — a re-upload of an existing draft
 			// (materialId provided) could update its title in the published list.
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: allSpeakingSectionsQueryKey(),
 			});
 		},

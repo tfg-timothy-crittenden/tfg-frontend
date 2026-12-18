@@ -12,7 +12,7 @@ export function useRemoveMemberFromClassroom() {
 			removeMemberFromClassroom(classroomId, userId),
 		onSuccess: () => {
 			// Invalidate the admin classroom list — studentCount changes after member removal.
-			queryClient.invalidateQueries({ queryKey: allClassroomsQueryKey() });
+			void queryClient.invalidateQueries({ queryKey: allClassroomsQueryKey() });
 		},
 	});
 }

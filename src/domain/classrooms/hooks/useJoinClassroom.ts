@@ -10,7 +10,7 @@ export function useJoinClassroom(userId: number | undefined) {
 		mutationFn: (code: string) => joinClassroomByCode(code),
 		throwOnError: false,
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: classroomsQueryKey(userId ?? 0),
 			});
 		},

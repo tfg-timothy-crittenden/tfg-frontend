@@ -33,7 +33,7 @@ export function useTaskSummaries(classroomId, hasTeacherRole) {
 			};
 		}
 
-		(async () => {
+		void (async () => {
 			try {
 				const data = await getClassroomMaterialsByRole(
 					Number(classroomId),
@@ -45,7 +45,7 @@ export function useTaskSummaries(classroomId, hasTeacherRole) {
 			}
 		})();
 
-		(async () => {
+		void (async () => {
 			if (!hasTeacherRole) {
 				setTeacher([]);
 				return;

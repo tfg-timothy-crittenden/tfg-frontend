@@ -9,7 +9,7 @@ export function useDeleteClassroom(userId: number | undefined) {
 	return useMutation({
 		mutationFn: (classroomId: number) => deleteClassroom(classroomId),
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: classroomsQueryKey(userId ?? 0),
 			});
 		},

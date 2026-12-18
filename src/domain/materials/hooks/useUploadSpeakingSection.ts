@@ -10,10 +10,10 @@ export function useUploadSpeakingSection() {
 	return useMutation({
 		mutationFn: (formData: FormData) => uploadSpeakingSection(formData),
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: allSpeakingSectionsQueryKey(),
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: draftSpeakingSectionsQueryKey(),
 			});
 		},
