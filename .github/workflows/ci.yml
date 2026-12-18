@@ -18,7 +18,7 @@ jobs:
     if: github.event_name == 'pull_request'
     uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-ci.yml@cbf99c99ad9536f4307df515ca092286aa5b3629 # v1.3.1
     with:
-      sonar-project-key: tfg-frontend
+      sonar-project-key: tfg-timothy-crittenden_tfg-frontend
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -29,7 +29,7 @@ jobs:
       packages: write
     uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-publish.yml@cbf99c99ad9536f4307df515ca092286aa5b3629 # v1.3.1
     with:
-      sonar-project-key: tfg-frontend
+      sonar-project-key: tfg-timothy-crittenden_tfg-frontend
       image-tags: |
         ghcr.io/${{ github.repository }}:${{ github.sha }}
         ghcr.io/${{ github.repository }}:candidate
