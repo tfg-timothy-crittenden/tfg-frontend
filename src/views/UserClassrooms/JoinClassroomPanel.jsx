@@ -87,7 +87,7 @@ const JoinClassroomPanel = ({ userId, onSuccess }) => {
 							onKeyDown={(e) => {
 								if (e.key === "Enter") {
 									e.preventDefault();
-									handleJoin();
+									void handleJoin();
 								}
 							}}
 							className={styles.classroom_input}

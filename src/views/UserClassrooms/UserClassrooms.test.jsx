@@ -122,3 +122,25 @@ describe("UserClassrooms - Join Error Handling", () => {
 		});
 	});
 });
+
+it("handles an unsuccessful classroom join submitted with Enter", async () => {
+    const user = userEvent.setup();
+
+    mockMutateAsync.mockRejectedValueOnce(
+        new Error("Network error")
+    );
+
+    renderWithProviders(<UserClassrooms />);
+
+    await user.click(screen.getByRole("button", { name: "" }));
+
+    await user.type(
+        await screen.findByLabelText(/class code/i),
+        "ABC123{Enter}"
+    );
+
+    expect(await screen.findByText("Could not join class"))
+        .toBeInTheDocument();
+
+    expect(mockMutateAsync).toHaveBeenCalledWith("ABC123");
+});

@@ -90,7 +90,11 @@ export function useToeflSpeakingPersistence({
 			form.reset(values);
 			workflow.syncCompletion(values);
 			setLastSavedValues(values);
-		})();
+		})().catch(() => {
+			if (!cancelled) {
+				workflow.loadFailed("Could not load material");
+			}
+		});
 
 		return () => {
 			cancelled = true;
