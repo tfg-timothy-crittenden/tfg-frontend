@@ -16,7 +16,7 @@ concurrency:
 jobs:
   ci:
     if: github.event_name == 'pull_request'
-    uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-ci.yml@b3aacfcc7f7e67ad0420696704dba979d38e7128 # v1.3.0
+    uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-ci.yml@cbf99c99ad9536f4307df515ca092286aa5b3629 # v1.3.1
     with:
       sonar-project-key: tfg-frontend
     secrets:
@@ -27,7 +27,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-publish.yml@b3aacfcc7f7e67ad0420696704dba979d38e7128 # v1.3.0
+    uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-publish.yml@cbf99c99ad9536f4307df515ca092286aa5b3629 # v1.3.1
     with:
       sonar-project-key: tfg-frontend
       image-tags: |
