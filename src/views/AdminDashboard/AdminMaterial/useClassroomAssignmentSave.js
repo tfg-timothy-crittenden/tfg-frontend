@@ -6,7 +6,6 @@ import { createAssignmentsPayload } from "./classroomAssignmentUtils";
 
 const useClassroomAssignmentSave = ({
 	selectedClassId,
-	libraryMaterials,
 	selectedStudentItemIds,
 	selectedTeacherItemIds,
 	onSaved,
