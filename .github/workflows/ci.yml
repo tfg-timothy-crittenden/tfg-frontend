@@ -6,43 +6,32 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-and-scan:
-    name: Build, Lint and SonarQube Cloud Scan
-    runs-on: ubuntu-latest
+  ci:
+    if: github.event_name == 'pull_request'
+    uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-ci.yml@b3aacfcc7f7e67ad0420696704dba979d38e7128 # v1.3.0
+    with:
+      sonar-project-key: tfg-frontend
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Build
-        run: npm run build
-
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@c4447538999e984fe7463a8068a88b784ed06988
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.projectKey=tfg-frontend
-            -Dsonar.organization=tfg-timothy-crittenden
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.sources=src
-            -Dsonar.exclusions=dist/**,node_modules/**
-            -Dsonar.issue.ignore.multicriteria=e1
-            -Dsonar.issue.ignore.multicriteria.e1.ruleKey=javascript:S6774 
-            -Dsonar.issue.ignore.multicriteria.e1.resourceKey=**/*.jsx
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    uses: tfg-timothy-crittenden/ci-workflows/.github/workflows/frontend-publish.yml@b3aacfcc7f7e67ad0420696704dba979d38e7128 # v1.3.0
+    with:
+      sonar-project-key: tfg-frontend
+      image-tags: |
+        ghcr.io/${{ github.repository }}:${{ github.sha }}
+        ghcr.io/${{ github.repository }}:candidate
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
