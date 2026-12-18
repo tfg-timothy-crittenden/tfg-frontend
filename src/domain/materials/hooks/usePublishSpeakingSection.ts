@@ -12,14 +12,14 @@ export function usePublishSpeakingSection() {
 		mutationFn: (materialId: number) => publishSpeakingSection(materialId),
 		onSuccess: (_data, materialId) => {
 			// Publishing moves the section from drafts → published, so both lists change.
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: allSpeakingSectionsQueryKey(),
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: draftSpeakingSectionsQueryKey(),
 			});
 			// The status field inside the edit view also changes from DRAFT to PUBLISHED.
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: speakingSectionEditQueryKey(materialId),
 			});
 		},

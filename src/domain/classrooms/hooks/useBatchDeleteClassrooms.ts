@@ -9,7 +9,7 @@ export function useBatchDeleteClassrooms(userId: number | undefined) {
 	return useMutation({
 		mutationFn: (classroomIds: number[]) => batchDeleteClassrooms(classroomIds),
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: classroomsQueryKey(userId ?? 0),
 			});
 		},

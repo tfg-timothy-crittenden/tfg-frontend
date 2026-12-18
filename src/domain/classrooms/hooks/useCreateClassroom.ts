@@ -16,10 +16,10 @@ export function useCreateClassroom(userId: number | undefined) {
 		mutationFn: ({ name, description }: CreateClassroomInput) =>
 			createClassroom(name, description),
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: classroomsQueryKey(userId ?? 0),
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: allClassroomsQueryKey(),
 			});
 		},

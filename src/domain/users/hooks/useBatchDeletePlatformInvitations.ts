@@ -9,7 +9,7 @@ export function useBatchDeletePlatformInvitations() {
 	return useMutation({
 		mutationFn: batchDeletePlatformInvitations,
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: pendingTeacherInvitationsQueryKey(),
 			});
 		},

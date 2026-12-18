@@ -9,7 +9,7 @@ export function useRemoveTeacherRole() {
 	return useMutation({
 		mutationFn: removeTeacherRole,
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: allTeachersQueryKey() });
+			void queryClient.invalidateQueries({ queryKey: allTeachersQueryKey() });
 		},
 	});
 }

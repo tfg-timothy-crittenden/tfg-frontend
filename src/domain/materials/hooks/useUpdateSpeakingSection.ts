@@ -19,7 +19,7 @@ export function useUpdateSpeakingSection() {
 			// unless the title/description was updated, but we don't track that granularly.
 			// Invalidating the edit query is sufficient; let the user trigger a summary
 			// refresh if needed (e.g. navigating back to the list).
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: speakingSectionEditQueryKey(materialId),
 			});
 		},

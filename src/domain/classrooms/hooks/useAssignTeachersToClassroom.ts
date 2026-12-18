@@ -16,7 +16,7 @@ export function useAssignTeachersToClassroom() {
 		mutationFn: ({ classroomId, teachers }: AssignTeachersInput) =>
 			assignTeachersToClass(classroomId, teachers),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: allClassroomsQueryKey() });
+			void queryClient.invalidateQueries({ queryKey: allClassroomsQueryKey() });
 		},
 	});
 }

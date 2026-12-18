@@ -9,7 +9,7 @@ export function useResendPlatformInvitation() {
 	return useMutation({
 		mutationFn: resendPlatformInvitation,
 		onSuccess: () => {
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: pendingTeacherInvitationsQueryKey(),
 			});
 		},
