@@ -1,5 +1,8 @@
 // src/components/MobileHierarchicalNav/MobileHierarchicalNav.jsx
-import React, { useState, useEffect } from "react";
+import { useSelector } from "react-redux";
+import { selectUser } from "@/store/auth/authSlice";
+import { useClassroomMemberRole } from "@/domain/classrooms/hooks/useClassroomMemberRole";
+import { useTaskSummaries } from "@/components/SideNavBar/useTaskSummaries";
 import { useParams, useNavigate } from "react-router-dom";
 import { List } from "lucide-react";
 import Modal from "@/components/Modal/Modal";
@@ -7,7 +10,6 @@ import useModal from "@/components/Modal/useModal";
 import QuestionToggleSwitch from "@/components/QuestionToggleSwitch/QuestionToggleSwitch";
 import TestSelectionModalBody from "@/components/TestSelectionModalBody/TestSelectionModalBody";
 import { buildRoute } from "@/app/routes/routeConfig";
-import { getClassroomMaterialsByRole } from "@/domain/classrooms/api/classroomApi";
 import styles from "./MobileHierarchicalNav.module.css";
 
 const MobileHierarchicalNav = () => {
@@ -15,38 +17,18 @@ const MobileHierarchicalNav = () => {
 	const navigate = useNavigate();
 	const { modalRef, isOpen, openModal, closeModal } = useModal();
 
-	const [, setIsExpanded] = useState(false);
-	const [sections, setSections] = useState([]);
+    const user = useSelector(selectUser);
+    const userId = user?.id || user?.userId || user?.memberId;
 
-	// Load student and teacher materials using material API
-	useEffect(() => {
-		if (!classroomId) return;
+    const { data: memberRole } = useClassroomMemberRole(
+        Number(classroomId) || undefined,
+        userId,
+    );
 
-		Promise.all([
-			getClassroomMaterialsByRole(Number(classroomId), "STUDENT"),
-			getClassroomMaterialsByRole(Number(classroomId), "TEACHER"),
-		])
-			.then(([student, teacher]) => {
-				const all = [
-					...(Array.isArray(student) ? student : []),
-					...(Array.isArray(teacher) ? teacher : []),
-				];
-				const unique = Array.from(
-					new Map(all.map((item) => [String(item.id), item])).values(),
-				);
-				setSections(unique);
-			})
-			.catch((err) => console.error("Failed to load materials:", err));
-	}, [classroomId]);
-
-	// Auto-expand when a test is selected
-	useEffect(() => {
-		if (sectionId && partNumber) {
-			setIsExpanded(true);
-		} else {
-			setIsExpanded(false);
-		}
-	}, [sectionId, partNumber]);
+    const { student, teacher } = useTaskSummaries(
+        classroomId,
+        memberRole === "TEACHER",
+    );
 
 	const handleTestsClick = () => {
 		openModal();
@@ -54,8 +36,19 @@ const MobileHierarchicalNav = () => {
 
 	const handleSectionSelect = (section, part) => {
 		closeModal();
-		navigate(buildRoute.sectionPart(classroomId, section.id, part));
+		navigate(buildRoute.sectionPart(classroomId, section.testId, part));
 	};
+
+    const testsButton = (
+<button
+							className={`${styles.nav_item} ${styles.tests_button}`}
+							onClick={handleTestsClick}
+							aria-label="View all tests"
+						>
+							<List size={20} />
+							<span className={styles.nav_label}>Tests</span>
+						</button>
+    );
 
 	return (
 		<>
@@ -73,19 +66,11 @@ const MobileHierarchicalNav = () => {
 							<div
 								className={`${styles.question_toggle_wrapper} ${styles.slide_in}`}
 							>
-								<QuestionToggleSwitch />
+								<QuestionToggleSwitch extraAction={testsButton} />
 							</div>
 						)}
 
-						{/* Tests button */}
-						<button
-							className={`${styles.nav_item} ${styles.tests_button}`}
-							onClick={handleTestsClick}
-							aria-label="View all tests"
-						>
-							<List size={20} />
-							<span className={styles.nav_label}>Tests</span>
-						</button>
+						{!sectionId && testsButton}
 					</div>
 				</div>
 			</div>
@@ -95,11 +80,12 @@ const MobileHierarchicalNav = () => {
 				<Modal
 					modalRef={modalRef}
 					closeModal={closeModal}
-					modalTitle="Select Section"
-					FooterContent={QuestionToggleSwitch}
+					modalTitle="Select Test"
 				>
 					<TestSelectionModalBody
-						sections={sections}
+						studentSections={student}
+                        teacherSections={teacher}
+                        hasTeacherRole={memberRole === "TEACHER"}
 						partNumber={partNumber}
 						sectionId={sectionId}
 						onSectionSelect={handleSectionSelect}

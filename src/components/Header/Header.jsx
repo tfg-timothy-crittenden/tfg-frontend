@@ -8,7 +8,7 @@ import {
 	selectUsername,
 } from "@/store/auth/authSlice";
 import { useNavigate, useLocation } from "react-router-dom";
-import { CircleUser, Home, Settings } from "lucide-react";
+import { CircleUser, Home, Settings, FilePlus } from "lucide-react";
 import { NavLink } from "react-router";
 
 const Header = () => {
@@ -85,6 +85,7 @@ const Header = () => {
 						{/* My Classrooms Link */}
 						<NavLink
 							to="/my/classrooms"
+							aria-label="My classrooms"
 							className={`${styles.nav_item_container} ${
 								isClassroomsActive ? styles.activeNavItem : ""
 							}`}
@@ -98,6 +99,7 @@ const Header = () => {
 							<>
 								<NavLink
 									to="/admin_dashboard"
+									aria-label="Admin panel"
 									className={`${styles.nav_item_container} ${
 										isAdminActive ? styles.activeNavItem : ""
 									}`}
@@ -107,10 +109,12 @@ const Header = () => {
 								</NavLink>
 								<NavLink
 									to="/create-speaking-material/null"
+									aria-label="Create material"
 									className={`${styles.nav_item_container} ${
 										isCreateActive ? styles.activeNavItem : ""
 									}`}
 								>
+									<FilePlus size={20} aria-hidden="true" />
 									<span className={styles.nav_label}>Create</span>
 								</NavLink>
 							</>
@@ -121,6 +125,9 @@ const Header = () => {
 							<button
 								onClick={() => setShowUserMenu(!showUserMenu)}
 								className={styles.user_button}
+                                type="button"
+                                aria-label="Account menu"
+                                aria-expanded={showUserMenu}
 							>
 								<CircleUser size={20} />
 

@@ -79,7 +79,6 @@ const Part2QuestionsStep = ({ controller }) => {
 				completion={questionCompletion}
 				navAriaLabel="Part 2 Questions"
 				questionAriaLabelPrefix="part 2 question"
-				styles={styles}
 			/>
 
 			<QuestionPanels

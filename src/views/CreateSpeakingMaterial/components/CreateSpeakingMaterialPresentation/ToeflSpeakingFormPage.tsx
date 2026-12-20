@@ -9,7 +9,8 @@ export function ToeflSpeakingFormPage({
 	materialId,
 }: { materialId?: number } = {}) {
 	const controller = useToeflSpeakingFormController(materialId);
-	const { form, state, context } = controller;
+	const { form, state } = controller;
+	// const { context } = controller; // Debug only
 
 	//Step states
 	const {
@@ -19,21 +20,54 @@ export function ToeflSpeakingFormPage({
 		isPart2Questions,
 	} = controller;
 
+	const currentStep = isPart2Questions ? 4
+		: isPart1Questions ? 3
+		: isPart1Image ? 2 : 1;
+
+	const stepLabels = [
+		"Material details",
+		"Part 1 image",
+		"Part 1 questions",
+		"Part 2 questions",
+	];
+
+	const canPublish = state.can({ type: "PUBLISH" });
+
 	return (
 		<form className={styles.page}>
+			<header className={styles.pageHeader}>
+				<h1 className={styles.pageTitle}>
+					{materialId ? "Edit material" : "Create material"}
+				</h1>
+				<div className={styles.progressLabels}>
+					<span>Step {currentStep} of 4</span>
+					<span>{stepLabels[currentStep - 1]}</span>
+				</div>
+				<div className={styles.progressTrack} aria-hidden="true">
+					{[1, 2, 3, 4].map((step) => (
+						<span
+							key={step}
+							className={step <= currentStep
+								? styles.progressActive : undefined}
+						/>
+					))}
+				</div>
+			</header>
 			<HeaderActions actions={controller.headerActions} />
 
-			<pre className={styles.debugPanel}>
+			{/* Debug information
+<pre className={styles.debugPanel}>
 				{JSON.stringify(state.value, null, 2)}
 			</pre>
 			<pre className={styles.debugPanel}>
 				{JSON.stringify(context, null, 2)}
 			</pre>
+*/}
 
 			{/* Material Details */}
 			{isMaterialDetails && (
 				<div className={styles.step}>
-					<h1 className={styles.stepTitle}>Material Details</h1>
+					<h2 className={styles.stepTitle}>Material details</h2>
 					<label className={styles.field}>
 						Title
 						<input
@@ -64,16 +98,18 @@ export function ToeflSpeakingFormPage({
 			{/* Part 2 Questions */}
 			{isPart2Questions && <Part2QuestionsStep controller={controller} />}
 
+			{(isPart2Questions || canPublish) && (
 			<div className={styles.globalActions}>
 				<button
 					type="button"
 					className={`${styles.btn} ${styles.btnSuccess}`}
 					onClick={controller.publish}
-					disabled={!state.can({ type: "PUBLISH" })}
+					disabled={!canPublish}
 				>
 					Publish
 				</button>
 			</div>
+			)}
 		</form>
 	);
 }

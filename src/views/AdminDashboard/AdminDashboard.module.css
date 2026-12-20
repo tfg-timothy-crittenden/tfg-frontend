@@ -92,3 +92,44 @@
 		font-size: 1.25rem;
 	}
 }
+
+/* Horizontally scrollable administration tabs */
+.sidebar {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--card_border_mid) transparent;
+    margin-bottom: var(--spacing-lg);
+}
+
+.navList {
+    width: max-content;
+    min-width: 100%;
+    margin-bottom: 0;
+    gap: var(--spacing-lg);
+}
+
+.navList li {
+    flex-shrink: 0;
+}
+
+.navList a {
+    white-space: nowrap;
+    font-size: var(--font-size-base);
+}
+
+.navList a svg {
+    flex-shrink: 0;
+}
+
+@media (--tablet-up) {
+    .sidebar {
+        margin-bottom: 60px;
+    }
+
+    .navList a {
+        font-size: var(--font-size-lg);
+    }
+}

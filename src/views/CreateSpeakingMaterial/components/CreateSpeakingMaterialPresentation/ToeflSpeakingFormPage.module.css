@@ -1,201 +1,176 @@
 .page {
-	max-width: 680px;
-	margin: 0 auto;
-	padding: 2rem 1.5rem;
-	font-family: inherit;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    color: var(--text_dark);
+    font-family: inherit;
 }
 
-.debugPanel {
-	background: #f0f0f0;
-	border: 1px solid #ccc;
-	border-radius: 4px;
-	padding: 0.5rem 0.75rem;
-	font-size: 0.7rem;
-	color: #555;
-	margin-bottom: 1.5rem;
-	white-space: pre-wrap;
-	word-break: break-all;
+.pageHeader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
 }
 
-/* ── Step containers ────────────────────────────────────────── */
+.pageTitle {
+    margin: 0 0 var(--spacing-sm);
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text_dark);
+    text-align: left;
+}
+
+.progressLabels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text_dark);
+}
+
+.progressTrack {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-xs);
+}
+
+.progressTrack span {
+    height: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--card_border_mid);
+}
+
+.progressTrack .progressActive {
+    background: var(--actionable_text_active);
+}
+
 .step {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--background_light);
+    border: 1px solid var(--card_border_mid);
+    border-radius: var(--radius-lg);
 }
 
 .stepTitle {
-	font-size: 1.4rem;
-	font-weight: 600;
-	margin: 0 0 0.25rem;
+    margin: 0;
+    font-size: var(--font-size-xl);
+    color: var(--text_dark);
+    font-weight: 700;
+    text-align: left;
 }
 
-/* ── Form fields ─────────────────────────────────────────────── */
 .field {
-	display: flex;
-	flex-direction: column;
-	gap: 0.375rem;
-	font-size: 0.9rem;
-	font-weight: 500;
-	color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text_dark);
+    font-weight: 600;
 }
 
 .input,
 .textarea {
-	width: 100%;
-	padding: 0.5rem 0.75rem;
-	border: 1px solid #ccc;
-	border-radius: 6px;
-	font-size: 0.95rem;
-	font-family: inherit;
-	box-sizing: border-box;
-	transition: border-color 0.15s;
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-height: 44px;
+    border: 1px solid var(--card_border_mid);
+    border-radius: var(--radius-md);
+    background: var(--background_light);
+    color: var(--text_dark);
+    font-size: var(--font-size-base);
+    font-family: inherit;
 }
 
 .input:focus,
 .textarea:focus {
-	outline: none;
-	border-color: #4f6ef7;
-	box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+    outline: 2px solid var(--actionable_text_active);
+    outline-offset: 1px;
 }
 
 .textarea {
-	resize: vertical;
-	min-height: 100px;
+    resize: vertical;
+    min-height: 100px;
 }
 
-/* ── Image preview ───────────────────────────────────────────── */
-.imagePreview {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-	align-items: flex-start;
-}
-
-.imagePreview img {
-	border-radius: 6px;
-	border: 1px solid #ddd;
-	object-fit: cover;
-}
-
-/* ── Audio row ───────────────────────────────────────────────── */
-.audioRow {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-	padding: 0.75rem;
-	background: #f8f8f8;
-	border: 1px solid #ddd;
-	border-radius: 6px;
-	font-size: 0.875rem;
-}
-
-.audioPlayer {
-	width: 100%;
-	height: 36px;
-}
-
-.audioName {
-	font-size: 0.8rem;
-	color: #555;
-	word-break: break-all;
-}
-
-/* ── Question card ──────────────────────────────────────────── */
-.questionCard {
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
-	padding: 1rem 1.25rem;
-	border: 1px solid #e0e0e0;
-	border-radius: 8px;
-	background: #fafafa;
-}
-
-.questionLabel {
-	font-size: 0.8rem;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	color: #666;
-	margin: 0;
-}
-
-/* ── Button groups ───────────────────────────────────────────── */
-.questionNav {
-	display: flex;
-	gap: 0.5rem;
-}
-
-.stepNav {
-	display: flex;
-	gap: 0.5rem;
-	padding-top: 0.5rem;
-	border-top: 1px solid #eee;
-}
-
+.stepNav,
 .globalActions {
-	display: flex;
-	gap: 0.5rem;
-	padding-top: 1.5rem;
-	border-top: 1px solid #eee;
-	margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
 }
 
-/* ── Buttons ─────────────────────────────────────────────────── */
 .btn {
-	padding: 0.45rem 1rem;
-	border-radius: 6px;
-	font-size: 0.875rem;
-	font-weight: 500;
-	cursor: pointer;
-	border: 1px solid transparent;
-	transition:
-		opacity 0.15s,
-		background 0.15s;
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.btn:disabled {
-	opacity: 0.4;
-	cursor: not-allowed;
-}
-
-.btnPrimary {
-	background: #4f6ef7;
-	color: #fff;
-	border-color: #4f6ef7;
-}
-
-.btnPrimary:hover:not(:disabled) {
-	background: #3a58e0;
+.btnPrimary,
+.btnSuccess {
+    background: var(--actionable_text_active);
+    color: var(--button_text_confirm);
 }
 
 .btnSecondary {
-	background: #fff;
-	color: #333;
-	border-color: #ccc;
-}
-
-.btnSecondary:hover:not(:disabled) {
-	background: #f5f5f5;
+    background: var(--background_light);
+    border-color: var(--card_border_mid);
+    color: var(--text_dark);
 }
 
 .btnDanger {
-	background: #fff;
-	color: #c0392b;
-	border-color: #e0a0a0;
+    background: var(--background_light);
+    border-color: var(--card_border_mid);
+    color: var(--danger_text, var(--text_dark));
 }
 
-.btnDanger:hover:not(:disabled) {
-	background: #fdf0f0;
+.btn:hover:not(:disabled) {
+    filter: brightness(0.92);
 }
 
-.btnSuccess {
-	background: #27ae60;
-	color: #fff;
-	border-color: #27ae60;
+.btn:disabled {
+    background: var(--card_background_mid);
+    color: var(--text_light);
+    border-color: var(--card_border_mid);
+    cursor: not-allowed;
 }
 
-.btnSuccess:hover:not(:disabled) {
-	background: #1e8a4a;
+.btn:focus-visible {
+    outline: 2px solid var(--actionable_text_active);
+    outline-offset: 3px;
+}
+
+/* Retained for optional debugging. */
+.debugPanel {
+    padding: var(--spacing-sm);
+    background: var(--card_background_mid);
+    border: 1px solid var(--card_border_mid);
+    border-radius: var(--radius-md);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Independent scrolling for the material editor. */
+.page {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
+/* Prevent form sections from shrinking to fit the viewport. */
+.page > * {
+    flex-shrink: 0;
 }

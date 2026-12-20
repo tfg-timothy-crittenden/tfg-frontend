@@ -37,7 +37,6 @@ type SignupWithInvitationInput = {
 type ProfileUpdateInput = {
 	name?: string;
 	surname?: string;
-	username?: string;
 };
 
 const auth = getAuthController();
@@ -147,7 +146,7 @@ export async function updateProfile(input: ProfileUpdateInput): Promise<User> {
 	const params = updateParams.parse({ id: user.id });
 	const body = updateBody.parse({
 		id: user.id,
-		username: input.username,
+		username: user.username,
 		name: input.name,
 		surname: input.surname,
 		email: user.email,

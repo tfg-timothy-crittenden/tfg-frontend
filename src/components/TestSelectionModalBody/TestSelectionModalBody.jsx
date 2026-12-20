@@ -1,43 +1,70 @@
-// src/components/TestSelectionModal/TestSelectionModal.jsx
-import React from "react";
 import styles from "./TestSelectionModalBody.module.css";
 
-const TestSelectionModalBody = ({
-	sections,
-	sectionId,
-	partNumber,
-	onSectionSelect,
-}) => {
-	const items = Array.isArray(sections) ? sections : [];
+function MaterialGroup({ title, sections, sectionId, partNumber, onSectionSelect }) {
+    const items = [...sections].sort((a, b) =>
+        a.sectionTitle.localeCompare(b.sectionTitle, undefined, {
+            numeric: true,
+            sensitivity: "base",
+        }),
+    );
 
-	return (
-		<div className={styles.test_selection}>
-			{items.length === 0 ? (
-				<div className={styles.no_tests_message}>
-					<p>No sections available for this classroom.</p>
-				</div>
-			) : (
-				<div className={styles.test_section}>
-					<div className={styles.test_list}>
-						{items.map((section) => (
-							<button
-								key={section.id}
-								className={`${styles.test_item} ${
-									String(sectionId) === String(section.id)
-										? styles.active_test
-										: ""
-								}`}
-								onClick={() => onSectionSelect(section, partNumber || 1)}
-							>
-								<div className={styles.test_title}>{section.name}</div>
-								<div className={styles.test_subtitle}>Section {section.id}</div>
-							</button>
-						))}
-					</div>
-				</div>
-			)}
-		</div>
-	);
-};
+    return (
+        <section className={styles.test_section}>
+            <h4 className={styles.section_title}>{title}</h4>
 
-export default TestSelectionModalBody;
+            {items.length === 0 ? (
+                <p className={styles.no_tests_message}>No materials assigned.</p>
+            ) : (
+                <div className={styles.test_list}>
+                    {items.map((section) => (
+                        <button
+                            key={section.testId}
+                            type="button"
+                            className={`${styles.test_item} ${
+                                String(sectionId) === String(section.testId)
+                                    ? styles.active_test
+                                    : ""
+                            }`}
+                            onClick={() => onSectionSelect(section, partNumber || 1)}
+                        >
+                            <span className={styles.test_title}>
+                                {section.sectionTitle}
+                            </span>
+                        </button>
+                    ))}
+                </div>
+            )}
+        </section>
+    );
+}
+
+export default function TestSelectionModalBody({
+    studentSections,
+    teacherSections,
+    hasTeacherRole,
+    sectionId,
+    partNumber,
+    onSectionSelect,
+}) {
+    return (
+        <div className={styles.test_selection}>
+            <MaterialGroup
+                title="Student material"
+                sections={studentSections}
+                sectionId={sectionId}
+                partNumber={partNumber}
+                onSectionSelect={onSectionSelect}
+            />
+
+            {hasTeacherRole && (
+                <MaterialGroup
+                    title="Teacher material"
+                    sections={teacherSections}
+                    sectionId={sectionId}
+                    partNumber={partNumber}
+                    onSectionSelect={onSectionSelect}
+                />
+            )}
+        </div>
+    );
+}

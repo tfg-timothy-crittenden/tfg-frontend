@@ -1,19 +1,21 @@
 /* src/styles/globals.css */
 /* Global CSS Variables - TOEFL Speaking App Color System */
 :root {
+	--danger_text: #b3261e;
 	/* Shared design tokens (centralized) */
-	--text_dark: #666666;
-	--text_light: #adadad;
-	--button_background_confirm: #7bbb4f;
+	--text_dark: #555555;
+	--text_light: #686868;
+	--button_background_confirm: #44752b;
 	--button_background_cancel: #ffffff;
 	--button_text_confirm: #ffffff;
-	--button_text_cancel: #5d92c0;
+	--button_text_cancel: #356c99;
 	--card_border: #6b7280;
 	--actionable_background: #e3f2fd;
-	--actionable_text_active: #5d92c0;
+	--actionable_text_active: #356c99;
 	--background_light: white;
 	--card_background_mid: #f8f9fa;
 	--card_border_mid: #e9ecef;
+	--control_border: #818b94;
 	--card_border_dark: #666666;
 
 	/* Compatibility aliases for alternative token naming */

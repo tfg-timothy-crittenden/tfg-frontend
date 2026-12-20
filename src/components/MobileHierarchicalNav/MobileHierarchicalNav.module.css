@@ -244,3 +244,14 @@
 		padding: var(--spacing-md);
 	}
 }
+
+.question_toggle_wrapper {
+    min-width: 0;
+}
+
+.question_toggle_wrapper .tests_button {
+    min-width: 0;
+    min-height: 44px;
+    width: 100%;
+    padding: 4px;
+}

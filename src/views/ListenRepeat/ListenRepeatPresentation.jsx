@@ -1,6 +1,5 @@
-import ToggleSwitch from "@/components/ToggleSwitch/ToggleSwitch";
+import PracticeSection from "@/components/PracticeSection/PracticeSection";
 import TaskResponseControls from "@/components/TaskResponseControls/TaskResponseControls";
-import TopLoadingBar from "@/components/TopLoadingBar/TopLoadingBar";
 
 import styles from "./ListenRepeat.module.css";
 
@@ -22,10 +21,12 @@ const ListenRepeatPresentation = ({
 	const showImageSkeleton = loading && !imageSrc;
 
 	return (
-		<div>
-			<TopLoadingBar loading={loading} />
-			<h1 className={styles.part_title}>Listen and Repeat</h1>
-			<ToggleSwitch mode={mode} modeEnum={modeEnum} />
+		<PracticeSection
+            title="Listen and Repeat"
+            loading={loading}
+            mode={mode}
+            modeEnum={modeEnum}
+        >
 
 			<div className={styles.test_content_container}>
 				{showImageSkeleton ? (
@@ -74,7 +75,7 @@ const ListenRepeatPresentation = ({
 					/>
 				)}
 			</div>
-		</div>
+		</PracticeSection>
 	);
 };
 

@@ -1,7 +1,6 @@
 import useListenSpeakTask from "@/hooks/useListenSpeakTask";
-import ToggleSwitch from "@/components/ToggleSwitch/ToggleSwitch";
+import PracticeSection from "@/components/PracticeSection/PracticeSection";
 import TaskResponseControls from "@/components/TaskResponseControls/TaskResponseControls";
-import TopLoadingBar from "@/components/TopLoadingBar/TopLoadingBar";
 import styles from "./interview.module.css";
 
 const Interview = () => {
@@ -11,10 +10,12 @@ const Interview = () => {
 	const transcript = testData?.transcriptText || testData?.transcript || "";
 
 	return (
-		<div className={styles.interview_page}>
-			<TopLoadingBar loading={loading} />
-			<h1 className={styles.page_title}>Answer the Interviewer's question</h1>
-			<ToggleSwitch mode={mode} modeEnum={modeEnum} />
+		<PracticeSection
+            title="Answer the interviewer's question"
+            loading={loading}
+            mode={mode}
+            modeEnum={modeEnum}
+        >
 			<div className={styles.content_container}>
 				<div className={styles.image_container}>
 					<img
@@ -35,7 +36,7 @@ const Interview = () => {
 					/>
 				)}
 			</div>
-		</div>
+		</PracticeSection>
 	);
 };
 

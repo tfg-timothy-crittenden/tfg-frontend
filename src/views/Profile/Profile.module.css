@@ -53,11 +53,12 @@
 
 .row {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 }
 
 .field {
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
@@ -70,6 +71,9 @@
 }
 
 .field input {
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
 	padding: 10px 14px;
 	border-radius: 10px;
 	border: 1px solid var(--card_border);

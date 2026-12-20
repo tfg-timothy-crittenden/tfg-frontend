@@ -72,12 +72,7 @@ const Part1QuestionsStep = ({ controller }) => {
 	return (
 		<div className={styles.section}>
 			<div className={styles.step_navigation_container}>
-				<div className={styles.step_title_container}>
-					<h2 className={styles.step_title}>Part 1 Questions</h2>
-					<span className={styles.step_question_counter}>
-						Question {currentQuestion + 1} of {QUESTION_COUNT}
-					</span>
-				</div>
+				
 				<QuestionTabsNavigator
 					totalQuestions={QUESTION_COUNT}
 					currentIndex={currentQuestion}
@@ -87,7 +82,6 @@ const Part1QuestionsStep = ({ controller }) => {
 					completion={questionCompletion}
 					navAriaLabel="Questions"
 					questionAriaLabelPrefix="question"
-					styles={styles}
 				/>
 			</div>
 

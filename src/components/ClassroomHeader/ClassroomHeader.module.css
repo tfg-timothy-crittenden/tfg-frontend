@@ -65,3 +65,29 @@
 		overflow: visible; /* Always visible on tablet+ */
 	}
 }
+
+.header {
+    background: var(--button_background_cancel);
+}
+
+.header_content {
+    flex: 1;
+    min-width: 0;
+}
+
+.header_toggle_btn {
+    position: static;
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    margin: var(--spacing-xs) var(--spacing-sm);
+    justify-content: center;
+    align-items: center;
+    color: var(--text_dark);
+    border-radius: var(--radius-md);
+}
+
+.header_toggle_btn:hover {
+    background: var(--actionable_background);
+    color: var(--actionable_text_active);
+}

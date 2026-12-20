@@ -3,7 +3,7 @@ import { NavLink, useLocation, useParams } from "react-router-dom";
 import { buildRoute, routeMatchers } from "@/app/routes/routeConfig";
 import styles from "./QuestionToggleSwitch.module.css";
 
-const QuestionToggleSwitch = () => {
+const QuestionToggleSwitch = ({ extraAction = null }) => {
 	const location = useLocation();
 	const { id, sectionId, partNumber, questionNumber } = useParams();
 	const currentMode =
@@ -13,7 +13,7 @@ const QuestionToggleSwitch = () => {
 
 	return (
 		<nav className={styles.container}>
-			<div className={styles.toggle_group}>
+			<div className={`${styles.toggle_group} ${extraAction ? styles.compact : ""}`}>
 				{questionButtons.map((question) => {
 					const targetPart = question <= 7 ? "1" : "2";
 					const targetQuestion = question <= 7 ? question : question - 7;
@@ -42,6 +42,7 @@ const QuestionToggleSwitch = () => {
 						</NavLink>
 					);
 				})}
+				{extraAction}
 			</div>
 		</nav>
 	);

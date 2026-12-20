@@ -18,7 +18,6 @@ export default function Profile() {
 	const [form, setForm] = useState({
 		name: user?.name || "",
 		surname: user?.surname || "",
-		username: user?.username || "",
 	});
 
 	const [profileStatus, setProfileStatus] = useState(null); // { type: "success"|"error", message }
@@ -116,15 +115,10 @@ export default function Profile() {
 					</div>
 
 					<div className={styles.field}>
-						<label htmlFor="username">Username</label>
-						<input
-							id="username"
-							name="username"
-							type="text"
-							value={form.username}
-							onChange={handleChange}
-							autoComplete="username"
-						/>
+						<label>Username</label>
+						<div className={styles.readonly_value}>
+							{user?.username}
+						</div>
 					</div>
 
 					{user?.email && (
