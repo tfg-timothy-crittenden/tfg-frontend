@@ -17,6 +17,7 @@ import type {
   RoleCheckDto,
   SyncTeachersRequest,
   TeacherDto,
+  UpdateClassroomDetailsRequest,
   UpdateClassroomMaterialsRequest
 } from '.././model';
 
@@ -95,6 +96,25 @@ const syncTeachers = (
     },
       );
     }
+  const deleteClassroom = (
+    classroomId: number,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/classrooms/${classroomId}`, method: 'DELETE'
+    },
+      );
+    }
+  const updateClassroomDetails = (
+    classroomId: number,
+    updateClassroomDetailsRequest: BodyType<UpdateClassroomDetailsRequest>,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/classrooms/${classroomId}`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: updateClassroomDetailsRequest
+    },
+      );
+    }
   const getRoleInClassroom = (
     classroomId: number,
     userId: number,
@@ -153,14 +173,6 @@ const syncTeachers = (
     },
       );
     }
-  const deleteClassroom = (
-    classroomId: number,
- ) => {
-      return customInstance<void>(
-      {url: `/api/classrooms/${classroomId}`, method: 'DELETE'
-    },
-      );
-    }
   const removeMemberFromClassroom = (
     classroomId: number,
     userId: number,
@@ -180,7 +192,7 @@ const syncTeachers = (
     },
       );
     }
-  return {syncTeachers,getMaterialsByClassroom,updateClassroomMaterials,getAllClassroomSummaries,createClassroom,assignTeacher,joinClassroom,getRoleInClassroom,getTeachersByClassroom,getStudentsByClassroom,getMaterialsByClassroomAndRole,getJoinCode,getClassroomSummariesByMember,getClassroomsByMember,deleteClassroom,removeMemberFromClassroom,deleteClassroomsBatch}};
+  return {syncTeachers,getMaterialsByClassroom,updateClassroomMaterials,getAllClassroomSummaries,createClassroom,assignTeacher,joinClassroom,deleteClassroom,updateClassroomDetails,getRoleInClassroom,getTeachersByClassroom,getStudentsByClassroom,getMaterialsByClassroomAndRole,getJoinCode,getClassroomSummariesByMember,getClassroomsByMember,removeMemberFromClassroom,deleteClassroomsBatch}};
 export type SyncTeachersResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['syncTeachers']>>>
 export type GetMaterialsByClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getMaterialsByClassroom']>>>
 export type UpdateClassroomMaterialsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['updateClassroomMaterials']>>>
@@ -188,6 +200,8 @@ export type GetAllClassroomSummariesResult = NonNullable<Awaited<ReturnType<Retu
 export type CreateClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['createClassroom']>>>
 export type AssignTeacherResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['assignTeacher']>>>
 export type JoinClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['joinClassroom']>>>
+export type DeleteClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['deleteClassroom']>>>
+export type UpdateClassroomDetailsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['updateClassroomDetails']>>>
 export type GetRoleInClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getRoleInClassroom']>>>
 export type GetTeachersByClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getTeachersByClassroom']>>>
 export type GetStudentsByClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getStudentsByClassroom']>>>
@@ -195,6 +209,5 @@ export type GetMaterialsByClassroomAndRoleResult = NonNullable<Awaited<ReturnTyp
 export type GetJoinCodeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getJoinCode']>>>
 export type GetClassroomSummariesByMemberResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getClassroomSummariesByMember']>>>
 export type GetClassroomsByMemberResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['getClassroomsByMember']>>>
-export type DeleteClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['deleteClassroom']>>>
 export type RemoveMemberFromClassroomResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['removeMemberFromClassroom']>>>
 export type DeleteClassroomsBatchResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getClassroomController>['deleteClassroomsBatch']>>>

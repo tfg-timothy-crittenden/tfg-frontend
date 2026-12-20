@@ -71,18 +71,9 @@ export const updateClassroomMaterialsParams = zod.object({
   "classroomId": zod.number()
 })
 
-
-
-
-
-
 export const updateClassroomMaterialsBody = zod.object({
   "materials": zod.array(zod.object({
   "materialId": zod.number(),
-  "name": zod.string().min(1),
-  "description": zod.string().optional(),
-  "part1Title": zod.string().min(1),
-  "part2Title": zod.string().min(1),
   "assignedToRole": zod.enum(['TEACHER', 'STUDENT'])
 }))
 })
@@ -173,6 +164,27 @@ export const joinClassroomResponse = zod.object({
   "classroomName": zod.string().min(1),
   "role": zod.enum(['TEACHER', 'STUDENT']),
   "message": zod.string().min(1)
+})
+
+export const deleteClassroomParams = zod.object({
+  "classroomId": zod.number()
+})
+
+export const updateClassroomDetailsParams = zod.object({
+  "classroomId": zod.number()
+})
+
+export const updateClassroomDetailsBodyNameMin = 0;
+export const updateClassroomDetailsBodyNameMax = 255;
+
+export const updateClassroomDetailsBodyDescriptionMin = 0;
+export const updateClassroomDetailsBodyDescriptionMax = 255;
+
+
+
+export const updateClassroomDetailsBody = zod.object({
+  "name": zod.string().min(updateClassroomDetailsBodyNameMin).max(updateClassroomDetailsBodyNameMax),
+  "description": zod.string().min(updateClassroomDetailsBodyDescriptionMin).max(updateClassroomDetailsBodyDescriptionMax).optional()
 })
 
 export const getRoleInClassroomParams = zod.object({
@@ -289,10 +301,6 @@ export const getClassroomsByMemberResponseItem = zod.object({
   "studentCount": zod.number()
 })
 export const getClassroomsByMemberResponse = zod.array(getClassroomsByMemberResponseItem)
-
-export const deleteClassroomParams = zod.object({
-  "classroomId": zod.number()
-})
 
 export const removeMemberFromClassroomParams = zod.object({
   "classroomId": zod.number(),

@@ -8,12 +8,5 @@ import type { MaterialAssignmentDtoAssignedToRole } from './materialAssignmentDt
 
 export interface MaterialAssignmentDto {
   materialId: number;
-  /** @minLength 1 */
-  name: string;
-  description?: string;
-  /** @minLength 1 */
-  part1Title: string;
-  /** @minLength 1 */
-  part2Title: string;
   assignedToRole: MaterialAssignmentDtoAssignedToRole;
 }
