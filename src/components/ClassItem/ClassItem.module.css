@@ -179,3 +179,34 @@
 		padding-bottom: 4px;
 	}
 }
+
+/* Keep classroom details and teacher assignments aligned */
+.class_info_and_logo,
+.classInfo,
+.teachersSection {
+    min-width: 0;
+}
+
+.classSubject {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+@media (--tablet-up) {
+    .classContainer {
+        align-items: flex-start;
+    }
+
+    .class_info_and_logo {
+        flex: 1;
+    }
+
+    .classInfo {
+        margin-right: 0;
+    }
+
+    .teachersSection {
+        flex: 0 0 40%;
+        max-width: 32rem;
+    }
+}
