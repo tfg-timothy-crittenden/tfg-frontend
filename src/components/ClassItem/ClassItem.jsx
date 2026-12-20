@@ -52,7 +52,7 @@ const ClassItem = ({
 						<span className={styles.className}>{classItem.name}</span>
 					</div>
 					<span className={styles.classSubject}>
-						{classItem.subject || "No subject specified"}
+						{classItem.description || "No description specified"}
 					</span>
 				</div>
 			</div>

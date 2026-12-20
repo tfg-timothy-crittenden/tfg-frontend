@@ -25,6 +25,8 @@
 import { getClassroomController } from "@/generated/classroom-api/classroom-controller/classroom-controller";
 import {
 	createClassroomBody,
+	updateClassroomDetailsParams,
+	updateClassroomDetailsBody,
 	deleteClassroomParams,
 	deleteClassroomsBatchBody,
 	getClassroomSummariesByMemberResponse,
@@ -226,4 +228,14 @@ export async function getClassroomJoinCode(
 	const params = getJoinCodeParams.parse({ classroomId });
 	const raw = await ctrl.getJoinCode(params.classroomId);
 	return getJoinCodeResponse.parse(raw);
+}
+
+export async function updateClassroomDetails(
+    classroomId: number,
+    name: string,
+    description?: string,
+): Promise<void> {
+    const params = updateClassroomDetailsParams.parse({ classroomId });
+    const body = updateClassroomDetailsBody.parse({ name, description });
+    await ctrl.updateClassroomDetails(params.classroomId, body);
 }

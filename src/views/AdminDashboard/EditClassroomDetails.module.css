@@ -1,0 +1,44 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: min(320px, 70vw);
+}
+
+.form input,
+.form textarea {
+    font: inherit;
+    padding: 0.75rem;
+    border: 1px solid var(--card_border_mid);
+    border-radius: 6px;
+    background: var(--card_background_mid);
+    color: var(--text_dark);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.actions button {
+    font: inherit;
+    cursor: pointer;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--card_border_mid);
+    border-radius: 6px;
+    background: var(--card_background_mid);
+    color: var(--text_dark);
+}
+
+.actions button[type="submit"] {
+    background: var(--actionable_background);
+    color: var(--actionable_text_active);
+}
+
+.actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}

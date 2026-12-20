@@ -15,10 +15,12 @@ import useModal from "@/components/Modal/useModal";
 import ClassInvite from "@/components/ClassInvite/ClassInvite";
 import useAdminList from "@/hooks/useAdminList";
 import BatchCreateClasses from "./BatchCreateClassesNew";
+import EditClassroomDetails from "./EditClassroomDetails";
 import styles from "@/components/AdminList/AdminList.module.css";
 
 const AdminClasses = () => {
 	const [allTeachers, setAllTeachers] = useState([]);
+    const [editingClass, setEditingClass] = useState(null);
 	const [selectedClassForCode, setSelectedClassForCode] = useState(null);
 	const [joinCode, setJoinCode] = useState("");
 	const [joinCodeLoading, setJoinCodeLoading] = useState(false);
@@ -140,6 +142,10 @@ const AdminClasses = () => {
 		};
 
 		const actions = [
+            {
+                label: "Edit Class",
+                handler: () => setEditingClass(cls),
+            },
 			{
 				label: "Show Class Code",
 				handler: () => handleShowClassCode(),
@@ -190,6 +196,18 @@ const AdminClasses = () => {
 			/>
 
 			<BatchCreateClasses onClassCreated={refreshClasses} />
+
+            {editingClass && (
+                <EditClassroomDetails
+                    key={editingClass.id}
+                    classroom={editingClass}
+                    onClose={() => setEditingClass(null)}
+                    onSaved={async () => {
+                        await refreshClasses();
+                        setEditingClass(null);
+                    }}
+                />
+            )}
 
 			{/* Class Code Modal */}
 			{isOpen && selectedClassForCode && (

@@ -37,4 +37,5 @@ export * from './roleCheckDtoRole';
 export * from './syncTeachersRequest';
 export * from './teacherDto';
 export * from './teacherSummaryDto';
+export * from './updateClassroomDetailsRequest';
 export * from './updateClassroomMaterialsRequest';
