@@ -5,7 +5,7 @@ import styles from "./interview.module.css";
 
 const Interview = () => {
 	const { mode, modeEnum, time, testData, loading, questionAudioUrl } =
-		useListenSpeakTask();
+		useListenSpeakTask(45);
 
 	const transcript = testData?.transcriptText || testData?.transcript || "";
 

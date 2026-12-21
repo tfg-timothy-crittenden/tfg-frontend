@@ -13,7 +13,7 @@ const ListenRepeatContainer = () => {
 		questionAudioUrl,
 		modeEnum,
 		modeTimes,
-	} = useListenSpeakTask();
+	} = useListenSpeakTask(12);
 
 	return (
 		<ListenRepeatPresentation
