@@ -115,7 +115,7 @@ export default function Profile() {
 					</div>
 
 					<div className={styles.field}>
-						<label>Username</label>
+						<span className={styles.field_label}>Username</span>
 						<div className={styles.readonly_value}>
 							{user?.username}
 						</div>
@@ -123,14 +123,14 @@ export default function Profile() {
 
 					{user?.email && (
 						<div className={styles.field}>
-							<label>Email</label>
+							<span className={styles.field_label}>Email</span>
 							<div className={styles.readonly_value}>{user.email}</div>
 						</div>
 					)}
 
 					{role && (
 						<div className={styles.field}>
-							<label>Role</label>
+							<span className={styles.field_label}>Role</span>
 							<div className={styles.readonly_value}>{role}</div>
 						</div>
 					)}

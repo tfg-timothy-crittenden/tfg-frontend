@@ -36,7 +36,7 @@ const MobileHierarchicalNav = () => {
 
 	const handleSectionSelect = (section, part) => {
 		closeModal();
-		navigate(buildRoute.sectionPart(classroomId, section.testId, part));
+		void navigate(buildRoute.sectionPart(classroomId, section.testId, part));
 	};
 
     const testsButton = (

@@ -64,7 +64,8 @@
 	gap: 6px;
 }
 
-.field label {
+.field label,
+.field_label {
 	font-size: 0.85rem;
 	font-weight: 600;
 	color: var(--text_dark);
