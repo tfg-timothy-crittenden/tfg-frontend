@@ -141,11 +141,11 @@
 }
 
 .form_header_actions {
-	display: flex;
-	align-items: center;
-	gap: 0.6rem;
-	margin-left: auto;
-	flex-wrap: wrap;
+display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
 }
 
 .form_header_title_group {
@@ -188,80 +188,61 @@
 }
 
 .draft_button {
-	min-width: 130px;
-	padding: 0.5rem 1rem;
-	border-radius: 6px;
-	border: 1.5px solid var(--button_background_confirm);
-	background: #eef8e7;
-	color: #3f6c2c;
-	font-weight: 700;
-	font-size: 0.95rem;
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.4rem;
-	transition:
-		background-color 0.18s,
-		color 0.18s,
-		border-color 0.18s,
-		transform 0.18s,
-		box-shadow 0.18s;
+display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background: var(--actionable_background);
+    color: var(--text_dark);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .draft_button:hover:not(:disabled) {
-	background: var(--button_background_confirm);
-	color: var(--button_text_confirm);
-	border-color: var(--button_background_confirm);
-	transform: translateY(-1px);
-	box-shadow: 0 6px 16px rgba(123, 187, 79, 0.28);
+background: var(--actionable_background);
+        color: var(--text_dark);
+        border-color: var(--actionable_text_active);
 }
 
 .draft_button:disabled {
-	opacity: 0.55;
-	cursor: not-allowed;
-	transform: none;
-	box-shadow: none;
+background: var(--card_background_mid);
+        color: var(--text_light);
+        border-color: var(--card_border_mid);
+        cursor: not-allowed;
 }
 
 .revert_button {
-	min-width: 190px;
-	padding: 0.5rem 1rem;
-	border-radius: 6px;
-	border: 1.5px solid #d7c8a2;
-	background: #fbf6e7;
-	color: #6f5a22;
-	font-weight: 700;
-	font-size: 0.95rem;
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.45rem;
-	transition:
-		background-color 0.18s,
-		color 0.18s,
-		border-color 0.18s,
-		transform 0.18s,
-		box-shadow 0.18s;
+display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card_border_mid);
+    background: var(--background_light);
+    color: var(--text_dark);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .revert_button:hover:not(:disabled) {
-	background: #f2e8c9;
-	border-color: #c6ad65;
-	color: #5f4b19;
-	transform: translateY(-1px);
-	box-shadow: 0 6px 16px rgba(198, 173, 101, 0.22);
+background: var(--actionable_background);
+        color: var(--text_dark);
+        border-color: var(--actionable_text_active);
 }
 
 .revert_button:disabled {
-	opacity: 0.55;
-	cursor: not-allowed;
-	transform: none;
-	box-shadow: none;
-	background: #fbf6e7;
-	color: #6f5a22;
-	border-color: #d7c8a2;
+background: var(--card_background_mid);
+        color: var(--text_light);
+        border-color: var(--card_border_mid);
+        cursor: not-allowed;
 }
 
 .draft_button_icon {
@@ -884,15 +865,7 @@
 		font-size: 1.05rem;
 	}
 
-	.draft_button {
-		flex: 1;
-		min-width: 180px;
-	}
 
-	.revert_button {
-		flex: 1;
-		min-width: 180px;
-	}
 
 	.breadcrumb_button {
 		font-size: 0.9rem;
@@ -1032,10 +1005,10 @@
 
 /* ─── Steps 1 & 2 layout ─────────────────────────────────── */
 .section {
-	display: flex;
-	flex-direction: column;
-	gap: 0;
-	padding: 0 1.5rem;
+display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
 }
 
 .section[hidden] {
@@ -1111,9 +1084,10 @@
 }
 
 .step_title {
-	font-size: 1.2rem;
-	color: var(--text_dark);
-	margin: 3px;
+font-size: var(--font-size-xl);
+    color: var(--text_dark);
+    text-align: left;
+    margin: 0;
 }
 
 .step_question_counter {

@@ -182,44 +182,17 @@
 	font-weight: 700;
 }
 
-.listCard {
-	border: 1px solid var(--card_border_mid);
-	border-radius: 8px;
-	overflow: hidden;
-	background-color: var(--button_background_cancel);
-}
 
-.row {
-	display: flex;
-	justify-content: space-between;
-	align-items: flex-start;
-	gap: 16px;
-	padding: 0.75rem 1rem;
-	border-bottom: 1px solid var(--card_border_mid);
-	transition: background-color 0.2s ease;
-}
 
-.row:last-child {
-	border-bottom: none;
-}
 
-.row:hover {
-	background-color: var(--actionable_background);
-}
 
-.meta {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	min-width: 0;
-}
 
-.title {
-	font-size: 1.1rem;
-	font-weight: 700;
-	color: var(--text_dark);
-	line-height: 1.2;
-}
+
+
+
+
+
+
 
 .subtitle {
 	font-size: 0.92rem;
@@ -244,19 +217,9 @@
 	border: 1px solid color-mix(in srgb, var(--card_border_mid) 80%, transparent);
 }
 
-.partsLine {
-	font-size: 0.92rem;
-	color: var(--text_dark);
-	line-height: 1.35;
-}
 
-.timestamps {
-	display: flex;
-	gap: 16px;
-	flex-wrap: wrap;
-	font-size: 0.82rem;
-	color: var(--text_light);
-}
+
+
 
 .description {
 	font-size: 0.92rem;
@@ -264,12 +227,7 @@
 	line-height: 1.3;
 }
 
-.titleRow {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	flex-wrap: wrap;
-}
+
 
 .statusBadge {
 	display: inline-block;
@@ -296,30 +254,13 @@
 	color: var(--text_light);
 }
 
-.editButton {
-	flex-shrink: 0;
-	align-self: center;
-}
 
-.actionsCol {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	align-items: stretch;
-	flex-shrink: 0;
-	min-width: 92px;
-}
 
-.deleteButton {
-	background: color-mix(in srgb, #b3261e 88%, white);
-	color: #fff;
-	border: 1px solid color-mix(in srgb, #8f1f18 70%, transparent);
-}
 
-.deleteButton:hover:not(:disabled),
-.deleteButton:focus-visible:not(:disabled) {
-	background: color-mix(in srgb, #8f1f18 92%, white);
-}
+
+
+
+
 
 .deleteButton:disabled {
 	opacity: 0.7;
@@ -361,14 +302,124 @@
 		width: 100%;
 	}
 
-	.row {
-		flex-direction: column;
-		align-items: flex-start;
-	}
+	
 
-	.actionsCol {
-		width: 100%;
-		flex-direction: row;
-		justify-content: flex-start;
-	}
+	
+}
+
+/* Material cards - shared application design tokens */
+
+.listCard {
+    background: var(--button_background_cancel);
+    min-width: 0;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    border: 1px solid var(--card_border_mid);
+    border-radius: var(--radius-lg);
+    background: var(--button_background_cancel);
+    min-width: 0;
+}
+
+.meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--spacing-xs);
+}
+
+.meta p {
+    margin: 0;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.title {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--text_dark);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.partsLine {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--text_dark);
+    line-height: 1.4;
+}
+
+.timestamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    color: var(--text_dark);
+    padding-top: var(--spacing-sm);
+}
+
+.actionsCol {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--card_border_mid);
+}
+
+.editButton,
+.deleteButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    min-height: 40px;
+    background: var(--button_background_cancel);
+    color: var(--text_dark);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    border: 1px solid var(--card_border_mid);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.editButton:hover {
+    background: var(--actionable_background);
+    color: var(--actionable_text_active);
+}
+
+.deleteButton {
+    color: var(--danger_text);
+}
+
+.deleteButton:hover:not(:disabled) {
+    background: var(--card_background_mid);
+}
+
+@media (--tablet-up) {
+    .row {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .actionsCol {
+        flex-shrink: 0;
+        padding-top: 0;
+        border-top: none;
+    }
 }

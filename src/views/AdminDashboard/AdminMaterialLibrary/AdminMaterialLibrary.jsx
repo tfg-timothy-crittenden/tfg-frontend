@@ -171,7 +171,8 @@ const AdminMaterialLibrary = () => {
 						)}
 					</div>
 					<p className={styles.partsLine}>
-						Part 1: {item.part1Title} | Part 2: {item.part2Title}
+						<span><strong>Part 1:</strong> {item.part1Title}</span>
+                        <span><strong>Part 2:</strong> {item.part2Title}</span>
 					</p>
 					{(item.createdAt || item.updatedAt) && (
 						<p className={styles.timestamps}>
@@ -187,14 +188,14 @@ const AdminMaterialLibrary = () => {
 
 				<div className={styles.actionsCol}>
 					<Link
-						className={`action_button ${styles.editButton}`}
+						className={styles.editButton}
 						to={buildRoute.editSpeakingMaterial(item.materialId)}
 					>
 						<Pencil size={16} aria-hidden="true" /> {editLabel}
 					</Link>
 					<button
 						type="button"
-						className={`action_button ${styles.deleteButton}`}
+						className={styles.deleteButton}
 						onClick={() => handleDelete(item)}
 						disabled={isDeleting}
 					>

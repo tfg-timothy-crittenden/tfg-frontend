@@ -6,11 +6,6 @@
 	width: 100%;
 }
 
-.part_title {
-	color: var(--text_dark);
-	text-align: left;
-}
-
 .image {
 	width: 100%;
 	max-width: 100%;

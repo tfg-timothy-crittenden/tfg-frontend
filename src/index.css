@@ -170,3 +170,25 @@ hr {
 		display: revert;
 	}
 }
+
+/* Accessible boundaries for editable form controls. */
+input:not([type]),
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+textarea,
+select {
+    border-color: var(--control_border);
+}
+
+/* Keyboard focus indication. */
+a[href]:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--actionable_text_active);
+    outline-offset: 3px;
+}

@@ -112,6 +112,10 @@ function App() {
 							element={<EditSpeakingMaterial />}
 						/>
 						<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />}>
+							<Route
+								index
+								element={<Navigate to={ADMIN_SEGMENTS.TEACHERS} replace />}
+							/>
 							<Route path={ADMIN_SEGMENTS.TEACHERS} element={<AdminTeachers />} />
 							<Route path={ADMIN_SEGMENTS.CLASSES} element={<AdminClasses />} />
 							<Route path={ADMIN_SEGMENTS.MATERIALS} element={<AdminMaterial />} />
