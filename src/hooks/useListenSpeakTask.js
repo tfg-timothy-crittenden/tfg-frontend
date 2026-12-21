@@ -11,11 +11,6 @@ const modeEnum = Object.freeze({
 	SPEAK: "SPEAK",
 });
 
-const modeTimes = {
-	[modeEnum.LISTEN]: 30,
-	[modeEnum.SPEAK]: 60,
-};
-
 const getModeFromPath = (pathname) => {
 	if (pathname.includes("/listen")) return modeEnum.LISTEN;
 	if (pathname.includes("/speak")) return modeEnum.SPEAK;
@@ -55,7 +50,11 @@ const getResolvedAssetUrl = async (asset) => {
 	);
 };
 
-const useListenSpeakTask = () => {
+const useListenSpeakTask = (responseTimeSeconds) => {
+	const modeTimes = {
+		[modeEnum.LISTEN]: 0,
+		[modeEnum.SPEAK]: responseTimeSeconds,
+	};
 	const { sectionId, partNumber, questionNumber } = useParams();
 	const location = useLocation();
 
@@ -72,14 +71,8 @@ const useListenSpeakTask = () => {
 	useEffect(() => {
 		const nextMode = getModeFromPath(location.pathname);
 		setMode(nextMode);
-		if (nextMode === modeEnum.LISTEN) {
-			setTime(modeTimes.LISTEN * 1000);
-		} else if (nextMode === modeEnum.SPEAK) {
-			setTime(modeTimes.SPEAK * 1000);
-		} else {
-			setTime(0);
-		}
-	}, [location.pathname]);
+		setTime(nextMode === modeEnum.SPEAK ? responseTimeSeconds * 1000 : 0);
+	}, [location.pathname, responseTimeSeconds]);
 
 	useEffect(() => {
 		if (!sectionId || !questionNumber) {
